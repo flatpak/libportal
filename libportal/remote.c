@@ -667,7 +667,7 @@ session_started (GDBusConnection *bus,
   if (response == 0)
     {
       guint32 devices;
-      GVariant *streams;
+      g_autoptr(GVariant) streams = NULL;
 
       if (!g_variant_lookup (ret, "persist_mode", "u", &call->session->persist_mode))
         call->session->persist_mode = XDP_PERSIST_MODE_NONE;
